@@ -59,4 +59,8 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             ? Str::substr($initials, 0, 1).Str::substr($initials, -1)
             : $initials;
     }
+    public function dealer()
+    {
+        return $this->hasOne(Dealer::class);
+    }
 }
