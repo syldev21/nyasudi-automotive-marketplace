@@ -22,6 +22,9 @@ class Vehicle extends Model
         'location',
         'description',
         'status',
+        // 'reviewed_by',
+        // 'reviewed_at',
+        // 'rejection_reason'
     ];
 
     public function dealer(): BelongsTo
@@ -32,5 +35,16 @@ class Vehicle extends Model
     public function images(): HasMany
     {
         return $this->hasMany(VehicleImage::class);
+    }
+    protected function casts(): array
+    {
+        return [
+            'reviewed_at' => 'datetime',
+            'price' => 'decimal:2',
+        ];
+    }
+    public function reviewer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reviewed_by');
     }
 }

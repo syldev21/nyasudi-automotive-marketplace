@@ -63,4 +63,8 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return $this->hasOne(Dealer::class);
     }
+    public function isAdmin(): bool
+    {
+        return (bool) $this->is_admin;
+    }
 }
