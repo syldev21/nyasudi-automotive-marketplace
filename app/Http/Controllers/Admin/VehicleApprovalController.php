@@ -14,11 +14,31 @@ class VehicleApprovalController extends Controller
     public function index(): View
     {
         $vehicles = Vehicle::with(['dealer.user', 'images'])
+            ->latest()
+            ->paginate(10);
+        $status = 'all';
+
+        return view('admin.vehicles.registrations', compact('vehicles', 'status'));
+    }
+    public function verified(): View
+    {
+        $vehicles = Vehicle::with(['dealer.user', 'images'])
+            ->where('status', 'approved')
+            ->latest()
+            ->paginate(10);
+        $status = 'verified';
+
+        return view('admin.vehicles.registrations', compact('vehicles', 'status'));
+    }
+    public function pending(): View
+    {
+        $vehicles = Vehicle::with(['dealer.user', 'images'])
             ->where('status', 'pending')
             ->latest()
             ->paginate(10);
+        $status = 'pending';
 
-        return view('admin.vehicles.pending', compact('vehicles'));
+        return view('admin.vehicles.registrations', compact('vehicles', 'status'));
     }
 
     public function show(Vehicle $vehicle): View

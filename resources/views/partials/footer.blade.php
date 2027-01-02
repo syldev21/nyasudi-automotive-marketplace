@@ -40,9 +40,15 @@
 
     </div>
 
-    <div class="border-t border-slate-800 py-5 text-center text-sm">
-        © {{ date('Y') }} Nyasudi Automotive Marketplace.
-        All rights reserved.
+    <div class="border-t border-slate-800">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-sm md:flex-row md:text-left">
+        <p>© {{ date('Y') }} Nyasudi Automotive Marketplace. All rights reserved.</p>
+        <p class="text-slate-400">Designed and developed by 
+            <a href="https://your-url-here.com" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-200 transition hover:text-orange-400">
+                    Codewave Technologies Inc.
+            </a>
+        </p>
     </div>
+</div>
 
 </footer>

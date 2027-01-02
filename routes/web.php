@@ -8,6 +8,7 @@ use App\Http\Controllers\DealerVehicleController;
 
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\VehicleApprovalController;
+use App\Http\Controllers\Admin\DealerVerificationController;
 
 
 /*
@@ -16,7 +17,10 @@ use App\Http\Controllers\Admin\VehicleApprovalController;
 |--------------------------------------------------------------------------
 */
 
-Route::view('/', 'welcome')->name('home');
+// Route::view('/', 'welcome')->name('home');
+Route::get('/', function () {
+    return to_route('vehicles.index');
+})->name('home');
 
 Route::get('/vehicles', [VehicleController::class, 'index'])
     ->name('vehicles.index');
@@ -109,8 +113,14 @@ Route::middleware(['auth', 'verified', 'admin'])
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::get('/vehicles/pending', [VehicleApprovalController::class, 'index'])
+        Route::get('/vehicles/pending', [VehicleApprovalController::class, 'pending'])
             ->name('vehicles.pending');
+
+        Route::get('/vehicles/all', [VehicleApprovalController::class, 'index'])
+            ->name('vehicles.index');
+
+        Route::get('/vehicles/verified', [VehicleApprovalController::class, 'verified'])
+            ->name('vehicles.verified');
 
         Route::get('/vehicles/{vehicle}', [VehicleApprovalController::class, 'show'])
             ->name('vehicles.show');
@@ -120,6 +130,21 @@ Route::middleware(['auth', 'verified', 'admin'])
 
         Route::patch('/vehicles/{vehicle}/reject', [VehicleApprovalController::class, 'reject'])
             ->name('vehicles.reject');
+       
+
+         // Dealer Verification
+        Route::get('/dealers/all', [DealerVerificationController::class, 'index'])
+            ->name('dealers.all');
+        Route::get('/dealers/registered', [DealerVerificationController::class, 'registered'])
+            ->name('dealers.registered');
+        Route::get('/dealers/pending', [DealerVerificationController::class, 'pending'])
+            ->name('dealers.pending');
+
+        Route::get('/dealers/{dealer}', [DealerVerificationController::class, 'show'])
+            ->name('dealers.show');
+
+        Route::patch('/dealers/{dealer}/approve', [DealerVerificationController::class, 'approve'])
+            ->name('dealers.approve');
 
     });
 
