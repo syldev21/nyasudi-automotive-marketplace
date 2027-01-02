@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@extends('layouts.dashboard-shell')
 
-    <title>Vehicles | Nyasudi Automotive Marketplace</title>
+@section('title', 'Vehicle Approvals | Nyasudi Automotive')
+@section('page-title', 'Vehicle Approvals')
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-
-<body class="bg-gray-100">
-
+@section('content')
     <main class="max-w-7xl mx-auto px-4 py-10">
 
     <div class="mx-auto max-w-5xl space-y-6 p-6">
@@ -189,7 +182,4 @@
         </a>
 
     </div>
-
-</main>
-</body>
-</html>
+@endsection

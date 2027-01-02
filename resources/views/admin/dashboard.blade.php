@@ -1,69 +1,76 @@
+@extends('layouts.dashboard-shell')
 
-<x-layouts::app :title="__('Administrator Dashboard')">
+@section('title', 'Admin Dashboard | Nyasudi Automotive')
 
-    <div class="flex h-full w-full flex-1 flex-col gap-6 p-6">
+@section('page-title', 'Administrator Dashboard')
 
-        <div>
-            <h1 class="text-2xl font-bold">
-                Administrator Dashboard
-            </h1>
+@section('content')
 
-            <p class="text-gray-500">
-                Manage vehicle listings and marketplace approvals.
-            </p>
-        </div>
+<div class="space-y-8">
 
-        <div class="grid gap-4 md:grid-cols-4">
+    <div>
+        <h2 class="text-2xl font-bold">
+            Marketplace Overview
+        </h2>
 
-            <div class="rounded-xl border p-5">
-                <p class="text-sm text-gray-500">Total Vehicles</p>
-                <h2 class="text-3xl font-bold">
-                    {{ $totalVehicles }}
-                </h2>
-            </div>
+        <p class="mt-2 text-slate-500">
+            Monitor vehicle listings and marketplace activity.
+        </p>
+    </div>
 
-            <div class="rounded-xl border p-5">
-                <p class="text-sm text-gray-500">Pending Approval</p>
-                <h2 class="text-3xl font-bold text-yellow-600">
-                    {{ $pendingVehicles }}
-                </h2>
-            </div>
+    <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
 
-            <div class="rounded-xl border p-5">
-                <p class="text-sm text-gray-500">Approved Vehicles</p>
-                <h2 class="text-3xl font-bold text-green-600">
-                    {{ $approvedVehicles }}
-                </h2>
-            </div>
+        <x-ui.stat-card
+            title="Total Vehicles"
+            :value="$totalVehicles"
+        />
 
-            <div class="rounded-xl border p-5">
-                <p class="text-sm text-gray-500">Rejected Vehicles</p>
-                <h2 class="text-3xl font-bold text-red-600">
-                    {{ $rejectedVehicles }}
-                </h2>
-            </div>
+        <x-ui.stat-card
+            title="Pending Approval"
+            :value="$pendingVehicles"
+            color="orange"
+        />
 
-        </div>
+        <x-ui.stat-card
+            title="Approved Vehicles"
+            :value="$approvedVehicles"
+            color="green"
+        />
 
-        <div class="rounded-xl border p-6">
+        <x-ui.stat-card
+            title="Rejected Vehicles"
+            :value="$rejectedVehicles"
+            color="red"
+        />
 
-            <h2 class="text-lg font-semibold">
-                Vehicle Management
-            </h2>
+    </div>
 
-            <p class="mt-2 text-gray-500">
-                Review submitted vehicles and manage marketplace listings.
-            </p>
+    <div class="rounded-xl bg-white p-6 shadow-sm">
+
+        <h3 class="text-xl font-bold">
+            Quick Actions
+        </h3>
+
+        <div class="mt-5 flex flex-wrap gap-4">
 
             <a href="{{ route('admin.vehicles.pending') }}"
-               class="mt-4 inline-block rounded-lg bg-blue-600 px-5 py-3 text-white hover:bg-blue-700">
-
+               class="rounded-lg bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600">
                 Review Pending Vehicles
-
             </a>
+
+            @if(Route::has('admin.dealers.pending'))
+
+                <a href="{{ route('admin.dealers.pending') }}"
+                   class="rounded-lg bg-slate-900 px-5 py-3 font-semibold text-white">
+                    Verify Dealerships
+                </a>
+
+            @endif
 
         </div>
 
     </div>
 
-</x-layouts::app>
+</div>
+
+@endsection

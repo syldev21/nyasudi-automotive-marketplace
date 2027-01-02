@@ -1,89 +1,100 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@extends('layouts.marketplace')
 
-    <title>Vehicles | Nyasudi Automotive Marketplace</title>
+@section('title', 'Browse Vehicles | Nyasudi Automotive')
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+@section('content')
 
-<body class="bg-gray-100">
+<section class="bg-slate-950 py-16 text-white">
 
-    <main class="max-w-7xl mx-auto px-4 py-10">
+    <div class="mx-auto max-w-7xl px-4">
 
-        <h1 class="text-3xl font-bold mb-8">
-            Explore Our Vehicles
+        <h1 class="text-4xl font-black">
+            Find Your Next Vehicle
         </h1>
 
-        @if($vehicles->isEmpty())
+        <p class="mt-4 max-w-2xl text-slate-300">
+            Explore vehicles from registered automotive dealers.
+        </p>
 
-            <div class="bg-white rounded-lg p-8 text-center shadow">
-                <h2 class="text-xl font-semibold">
-                    No vehicles available yet
-                </h2>
+    </div>
 
-                <p class="text-gray-500 mt-2">
-                    New vehicles will appear here soon.
+</section>
+
+<section class="mx-auto max-w-7xl px-4 py-12">
+
+    <div class="mb-8 flex items-center justify-between">
+
+        <h2 class="text-2xl font-bold">
+            Available Vehicles
+        </h2>
+
+        <span class="text-sm text-slate-500">
+            {{ $vehicles->total() }} vehicles
+        </span>
+
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        @forelse($vehicles as $vehicle)
+
+            <article class="overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-lg">
+
+                @php
+                    $image = $vehicle->images->firstWhere('is_primary', true)
+                        ?? $vehicle->images->first();
+                @endphp
+
+                @if($image)
+                    <img
+                        src="{{ asset('storage/' . $image->image_path) }}"
+                        alt="{{ $vehicle->brand }} {{ $vehicle->model }}"
+                        class="h-56 w-full object-cover">
+                @else
+                    <div class="flex h-56 items-center justify-center bg-slate-200 text-slate-500">
+                        No Image Available
+                    </div>
+                @endif
+
+                <div class="p-6">
+
+                    <h3 class="text-xl font-bold">
+                        {{ $vehicle->manufacture_year }}
+                        {{ $vehicle->brand }}
+                        {{ $vehicle->model }}
+                    </h3>
+
+                    <p class="mt-2 text-sm text-slate-500">
+                        {{ ucfirst($vehicle->transmission) }}
+                        • {{ ucfirst($vehicle->fuel_type) }}
+                        • {{ $vehicle->location ?? 'Kenya' }}
+                    </p>
+
+                    <p class="mt-5 text-2xl font-black text-orange-600">
+                        KES {{ number_format((float) $vehicle->price, 2) }}
+                    </p>
+
+                </div>
+
+            </article>
+
+        @empty
+
+            <div class="col-span-full rounded-xl bg-white p-12 text-center shadow-sm">
+                <h3 class="text-xl font-bold">No Vehicles Available</h3>
+                <p class="mt-2 text-slate-500">
+                    Approved vehicle listings will appear here.
                 </p>
             </div>
 
-        @else
+        @endforelse
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
 
-                @foreach($vehicles as $vehicle)
+    <div class="mt-10">
+        {{ $vehicles->links() }}
+    </div>
 
-                    <article class="bg-white rounded-xl shadow overflow-hidden">
+</section>
 
-                        @if($vehicle->images->isNotEmpty())
-                            <img
-                                src="{{ asset('storage/' . $vehicle->images->first()->image_path) }}"
-                                alt="{{ $vehicle->brand }} {{ $vehicle->model }}"
-                                class="w-full h-48 object-cover"
-                            >
-                        @else
-                            <div class="h-48 bg-gray-200 flex items-center justify-center">
-                                No Image
-                            </div>
-                        @endif
-
-                        <div class="p-5">
-
-                            <h2 class="text-xl font-bold">
-                                {{ $vehicle->brand }} {{ $vehicle->model }}
-                            </h2>
-
-                            <p class="text-gray-600 mt-2">
-                                {{ $vehicle->manufacture_year }}
-                                • {{ $vehicle->transmission }}
-                                • {{ $vehicle->fuel_type }}
-                            </p>
-
-                            <p class="text-green-700 text-xl font-bold mt-4">
-                                KES {{ number_format($vehicle->price, 2) }}
-                            </p>
-
-                            <p class="text-gray-500 mt-2">
-                                {{ $vehicle->location }}
-                            </p>
-
-                        </div>
-
-                    </article>
-
-                @endforeach
-
-            </div>
-
-            <div class="mt-8">
-                {{ $vehicles->links() }}
-            </div>
-
-        @endif
-
-    </main>
-
-</body>
-</html>
+@endsection
